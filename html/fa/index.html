@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین حساب</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+    <div class="parent">
+        <!-- منوی کناری -->
+        <aside class="menu-section">
+            <div class="top-menu">
+                <button class="lang-btn" onclick="redirect('../en/index.html')">انگلیسی</button>
+                <h3>منو</h3>
+                <button class="theme-toggle" id="themeToggle">روشن</button>
+            </div>
+
+            <div class="middle-menu">
+                <center><p class="model-title">نوع ماشین حساب</p></center>
+                <select class="model-select" id="select-model" onchange="change_model()">
+                    <option>معمولی</option>
+                    <option>حرفه ای</option>
+                    <option>تبدیل مبنا</option>
+                </select>
+            </div>
+
+            <div class="bottom-menu">
+                <button class="menu-btn" onclick="redirect('guide.html')">راهنما</button>
+                <button class="menu-btn" onclick="redirect('settings.html')">تنظیمات</button>
+                <p class="version">ماشین حساب v.1.0</p>
+            </div>
+        </aside>
+
+        <!-- بخش اصلی ماشین حساب -->
+        <main class="calculator-section">
+            <div class="display">
+                <div class="previous-operand"></div>
+                <div class="current-operand"></div>
+            </div>
+
+            <div class="buttons-grid">
+                <button class="btn operator" onclick="display_result('^')" id="operator-1" hidden>^</button>
+                <button class="btn operator" onclick="display_result('√')" id="operator-2" hidden>√</button>
+                <button class="btn operator" onclick="display_result('sin')" id="operator-3" hidden>سینوس</button>
+                <button class="btn operator" onclick="display_result('cos')" id="operator-4" hidden>کسینوس</button>
+                <button class="tan" onclick="display_result('tan')" id="operator-5" hidden>تانژانت</button>
+                <button class="log" onclick="display_result('log')" id="operator-6" hidden>لوگاریتم</button>
+
+                <button class="btn span-2" data-action="clear" onclick="clear_btn()">C</button>
+                <button class="btn" data-action="delete" onclick="del()">حذف</button>
+                <button class="btn operator" data-value="/" onclick="display_result('÷')">÷</button>
+
+                <button class="btn number" data-value="7" onclick="display_result('7')">7</button>
+                <button class="btn number" data-value="8" onclick="display_result('8')">8</button>
+                <button class="btn number" data-value="9" onclick="display_result('9')">9</button>
+                <button class="btn operator" data-value="*" onclick="display_result('×')">×</button>
+
+                <button class="btn number" data-value="4" onclick="display_result('4')">4</button>
+                <button class="btn number" data-value="5" onclick="display_result('5')">5</button>
+                <button class="btn number" data-value="6" onclick="display_result('6')">6</button>
+                <button class="btn operator" data-value="-" onclick="display_result('-')">−</button>
+
+                <button class="btn number" data-value="1" onclick="display_result('1')">1</button>
+                <button class="btn number" data-value="2" onclick="display_result('2')">2</button>
+                <button class="btn number" data-value="3" onclick="display_result('3')">3</button>
+                <button class="btn operator" data-value="+" onclick="display_result('+')">+</button>
+                
+
+                <button class="btn span-2 number" data-value="0" onclick="display_result('0')">0</button>
+                <button class="btn" data-value="." onclick="display_result('.')">.</button>
+                <button class="btn equal" data-action="calculate" onclick="calculate()">=</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script>document.body.style = "direction: rtl";</script>
+</body>
+</html>
