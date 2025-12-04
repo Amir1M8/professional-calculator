@@ -8,9 +8,12 @@
     <link rel="stylesheet" href="../../css/convertor.css">
 </head>
 <body>
+    <!-- کد هوش مصنوعی برای رسپانسیو شدن منو در گوشی -->
+    <button class="hamburger" id="hamburgerBtn">
+        &#9776;
+    </button>
     <div class="parent">
-        <!-- منوی کناری -->
-        <aside class="menu-section">
+        <aside class="menu-section" id="sideMenu">
             <div class="top-menu">
                 <button class="lang-btn" onclick="redirect('../en/index.html')">انگلیسی</button>
                 <h3>منو</h3>
@@ -32,7 +35,6 @@
             </div>
         </aside>
 
-        <!-- بخش اصلی ماشین حساب -->
         <main class="calculator-section">
             <div class="display">
                 <div class="previous-operand"></div>

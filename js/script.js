@@ -127,3 +127,11 @@ function calculate(){
     console.error("Calc error:", err);
   }
 }
+
+// کد هوش مصنوعی برای رسپانسیو شدن منو در گوشی
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const sideMenu = document.getElementById("sideMenu");
+
+hamburgerBtn.addEventListener("click", () => {
+    sideMenu.classList.toggle("active");
+});

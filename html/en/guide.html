@@ -7,11 +7,13 @@
     <link rel="stylesheet" href="../../css/guide.css">
 </head>
 <body>
+<!-- کد هوش مصنوعی برای رسپانسیو شدن منو در گوشی -->
+<button class="hamburger" id="hamburgerBtn">
+    &#9776;
+</button>
 
 <div class="parent">
-
-    <!-- منوی کناری -->
-    <aside class="menu-section">
+    <aside class="menu-section" id="sideMenu">
         <div class="top-menu">
             <button class="lang-btn" onclick="redirect('../fa/guide.html')">FA</button>
             <h3>Guide</h3>
@@ -24,7 +26,6 @@
         </div>
     </aside>
 
-    <!-- بخش اصلی -->
     <main class="guide-section">
 
         <h1 class="guide-title">How to Use the Calculator</h1>
@@ -32,7 +33,6 @@
             This page explains how each part of the calculator works and how to use the available features.
         </p>
 
-        <!-- بخش‌ها -->
         <section class="guide-box">
             <h2>1. Display</h2>
             <p>The calculator screen shows the current number and the previous operation.</p>
