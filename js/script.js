@@ -1,5 +1,4 @@
 document.getElementById("select-model").selectedIndex = 0;
-
 items = "";
 
 
@@ -20,8 +19,12 @@ function clear_btn(){
 }
 
 function change_model(){
+  document.getElementsByClassName("buttons-grid")[0].style = "display: grid;";
+  document.getElementsByClassName("display")[0].hidden = false;
+  
   const model = document.getElementById("select-model").selectedIndex;
   if (model == 0){
+    document.getElementsByClassName("converter-section")[0].hidden = true;
     document.getElementById("operator-1").hidden = true;
     document.getElementById("operator-2").hidden = true;
     document.getElementById("operator-3").hidden = true;
@@ -30,12 +33,17 @@ function change_model(){
     document.getElementById("operator-6").hidden = true;
   }
   else if (model == 1){
+    document.getElementsByClassName("converter-section")[0].hidden = true;
     document.getElementById("operator-1").hidden = false;
     document.getElementById("operator-2").hidden = false;
     document.getElementById("operator-3").hidden = false;
     document.getElementById("operator-4").hidden = false;
     document.getElementById("operator-5").hidden = false;
     document.getElementById("operator-6").hidden = false;
+  } else {
+    document.getElementsByClassName("buttons-grid")[0].style = "display: none;";
+    document.getElementsByClassName("display")[0].hidden = true;
+    document.getElementsByClassName("converter-section")[0].hidden = false;
   }
 }
 

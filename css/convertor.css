@@ -1,0 +1,108 @@
+.converter-section {
+    background: rgba(35, 36, 31, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 186, 182, 0.3);
+    border-radius: 24px;
+    padding: 32px;
+    margin-top: 32px;
+    transition: all 0.3s ease;
+}
+
+.converter-section:hover {
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.converter-section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 24px;
+    color: #ffede5;
+    text-align: center;
+}
+
+.converter-input,
+.converter-base {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.converter-input label,
+.converter-base label {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #ffede5;
+}
+
+.converter-input input,
+.converter-base select {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(197, 186, 182, 0.3);
+    background: rgba(27, 28, 24, 0.7);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.converter-input input:focus,
+.converter-base select:focus {
+    border-color: #ffede5;
+    box-shadow: 0 0 10px rgba(255, 237, 229, 0.3);
+}
+
+.converter-output {
+    background: rgba(27, 28, 24, 0.5);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.converter-output p {
+    margin: 6px 0;
+    font-size: 1.1rem;
+    color: #ffede5;
+}
+
+.converter-output span {
+    font-weight: 700;
+    color: #ffd166;
+}
+
+.converter-section .btn {
+    width: 100%;
+    padding: 14px 0;
+    background: rgba(35,36,31,0.7);
+    color: #fff;
+    border: 1px solid rgba(197, 186, 182, 0.2);
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.converter-section .btn:hover {
+    background: rgba(255, 237, 229, 0.1);
+    color: #ffd166;
+    transform: scale(1.03);
+}
+
+.converter-error {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 0, 0, 0.3);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

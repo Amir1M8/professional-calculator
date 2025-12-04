@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator</title>
     <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/convertor.css">
 </head>
 <body>
     <div class="parent">
-        <!-- منوی کناری -->
         <aside class="menu-section">
             <div class="top-menu">
                 <button class="lang-btn" onclick="redirect('../fa/index.html')">FA</button>
@@ -31,7 +31,6 @@
             </div>
         </aside>
 
-        <!-- بخش اصلی ماشین حساب -->
         <main class="calculator-section">
             <div class="display">
                 <div class="previous-operand"></div>
@@ -46,33 +45,65 @@
                 <button class="tan" onclick="display_result('tan')" id="operator-5" hidden>tan</button>
                 <button class="log" onclick="display_result('log')" id="operator-6" hidden>log</button>
 
-                <button class="btn span-2" data-action="clear" onclick="clear_btn()">C</button>
-                <button class="btn" data-action="delete" onclick="del()">DEL</button>
-                <button class="btn operator" data-value="/" onclick="display_result('÷')">÷</button>
+                <button class="btn span-2" onclick="clear_btn()">C</button>
+                <button class="btn" onclick="del()">DEL</button>
+                <button class="btn operator" onclick="display_result('÷')">÷</button>
 
-                <button class="btn number" data-value="7" onclick="display_result('7')">7</button>
-                <button class="btn number" data-value="8" onclick="display_result('8')">8</button>
-                <button class="btn number" data-value="9" onclick="display_result('9')">9</button>
-                <button class="btn operator" data-value="*" onclick="display_result('×')">×</button>
+                <button class="btn number" onclick="display_result('7')">7</button>
+                <button class="btn number" onclick="display_result('8')">8</button>
+                <button class="btn number" onclick="display_result('9')">9</button>
+                <button class="btn operator" onclick="display_result('×')">×</button>
 
-                <button class="btn number" data-value="4" onclick="display_result('4')">4</button>
-                <button class="btn number" data-value="5" onclick="display_result('5')">5</button>
-                <button class="btn number" data-value="6" onclick="display_result('6')">6</button>
-                <button class="btn operator" data-value="-" onclick="display_result('-')">−</button>
+                <button class="btn number" onclick="display_result('4')">4</button>
+                <button class="btn number" onclick="display_result('5')">5</button>
+                <button class="btn number" onclick="display_result('6')">6</button>
+                <button class="btn operator" onclick="display_result('-')">−</button>
 
-                <button class="btn number" data-value="1" onclick="display_result('1')">1</button>
-                <button class="btn number" data-value="2" onclick="display_result('2')">2</button>
-                <button class="btn number" data-value="3" onclick="display_result('3')">3</button>
-                <button class="btn operator" data-value="+" onclick="display_result('+')">+</button>
+                <button class="btn number" onclick="display_result('1')">1</button>
+                <button class="btn number" onclick="display_result('2')">2</button>
+                <button class="btn number" onclick="display_result('3')">3</button>
+                <button class="btn operator" onclick="display_result('+')">+</button>
                 
 
-                <button class="btn span-2 number" data-value="0" onclick="display_result('0')">0</button>
-                <button class="btn" data-value="." onclick="display_result('.')">.</button>
-                <button class="btn equal" data-action="calculate" onclick="calculate()">=</button>
+                <button class="btn span-2 number" onclick="display_result('0')">0</button>
+                <button class="btn" onclick="display_result('.')">.</button>
+                <button class="btn equal" onclick="calculate()">=</button>
             </div>
+            <section class="converter-section">
+                <h2>Base Converter</h2>
+
+                <div class="converter-input">
+                    <label for="inputNumber">Number:</label>
+                    <input type="text" id="inputNumber" placeholder="Enter number">
+                </div>
+
+                <div class="converter-base">
+                    <label for="selectBase">Base:</label>
+                    <select id="selectBase">
+                        <option value="dec">Decimal (DEC)</option>
+                        <option value="bin">Binary (BIN)</option>
+                        <option value="hex">Hexadecimal (HEX)</option>
+                        <option value="oct">Octal (OCT)</option>
+                    </select>
+                </div>
+
+                <div class="converter-output">
+                    <p><b>Output:</b></p>
+                    <p>Decimal (DEC): <span id="decOutput">0</span></p>
+                    <p>Binary (BIN): <span id="binOutput">0</span></p>
+                    <p>Hexadecimal (HEX): <span id="hexOutput">0</span></p>
+                    <p>Octal (OCT): <span id="octOutput">0</span></p>
+                </div>
+
+                <button class="btn" onclick="convertBases('en')">Convert</button>
+                <div class="converter-error"></div>
+            </section>
         </main>
     </div>
-
     <script src="../../js/script.js"></script>
+    <script src="../../js/converter.js"></script>
+    <script>
+        document.getElementsByClassName("converter-section")[0].hidden = true;
+    </script>
 </body>
 </html>
